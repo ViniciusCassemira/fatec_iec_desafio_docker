@@ -1,0 +1,87 @@
+Usando Docker:
+
+criar um db com registros
+-MySQL
+-PostgreSQL
+-MongoDB
+
+Crie um banco, tabela, insita um registro e liste
+
+------- MySQL -------
+(Criando container)
+docker run -dp 3307:3306 --name desafio_mysql -e MYSQL_ROOT_PASSWORD=vinicius mysql:8.0
+
+(Acessando container)
+docker exec -it desafio_mysql bash
+
+(Acessar banco)
+mysql -u root -p
+*insira senha depois
+
+(Criar database)
+CREATE DATABASE desafio_mysql;
+USE desafio_mysql;
+
+(Criar tabela)
+CREATE TABLE usuario (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100)
+);
+
+(Criar registro)
+INSERT INTO usuario (nome) VALUES ('Vinicius');
+
+(Ler registros)
+SELECT * FROM usuario;
+
+------- PostgreSQL -------
+(Criando container)
+docker run --name desafio_postgresql -e POSTGRES_PASSWORD=vinicius -dp 5433:5432 postgres:15
+
+(Acessando container)
+docker exec -it desafio_postgresql bash
+
+(Acessar banco)
+psql -U postgres
+
+(Criar database)
+CREATE table usuario;
+
+(Criar tabela)
+CREATE TABLE usuario (
+  id SERIAL PRIMARY KEY,
+  nome VARCHAR(100)
+);
+
+(Criar registro)
+INSERT INTO usuario (nome) VALUES ('Vinicius');
+
+(Ler registros)
+SELECT * FROM usuario;
+
+------- MongoDB -------
+(Criando container)
+docker run --name desafio_mongo -dp 27018:27017 mongo:4.4
+
+(Acessando container)
+docker exec -it desafio_mongo bash
+
+(Acessar banco)
+mongo
+
+(Criar database)
+use usuario;
+
+(Criar coleção)
+db.createCollection("usuario");
+
+(Criar documento)
+db.produtos.insertOne(
+    {
+        _id: 1,
+        name: "Vinicius"
+    }
+);
+
+(Ler documentos)
+db.produtos.find();
